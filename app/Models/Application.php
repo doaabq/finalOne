@@ -11,7 +11,7 @@ class Application extends Model
 
     protected $fillable = [
         'job_id',
-        'applicant_id',
+        'applicant_id', // هذا سيخزن applicant.id وليس user.id
         'cv',
         'cover_letter',
     ];
@@ -21,10 +21,16 @@ class Application extends Model
         return $this->belongsTo(JobPost::class, 'job_id');
     }
 
+    // التصحيح: تغيير من User::class إلى Applicant::class
     public function applicant()
     {
-        return $this->belongsTo(User::class, 'applicant_id');
+        return $this->belongsTo(Applicant::class, 'applicant_id');
+    }
+
+    // علاقة مساعدة للحصول على المستخدم بسهولة (اختياري لكن مفيد)
+    public function user()
+    {
+        return $this->through('applicant')->has('user');
     }
 }
-
 
