@@ -197,16 +197,5 @@
                 </table>
             </div>
         </div>
-
-        <!-- زر إضافة وظيفة -->
-        <div class="mt-8 text-center">
-            <a href="{{ route('employer.createJob') }}"
-               class="inline-flex items-center justify-center bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all">
-                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
-                </svg>
-                إضافة وظيفة جديدة
-            </a>
-        </div>
     </div>
 </x-app-layout>

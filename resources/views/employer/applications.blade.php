@@ -17,8 +17,8 @@
                 <p class="text-gray-600">عندما يقدم المتقدمون على وظائفك، ستظهر هنا.</p>
             </div>
         @else
-            <!-- إحصائيات سريعة -->
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <!-- إحصائيات سريعة (بقي عمودين فقط) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
                 <div class="bg-white p-5 rounded-xl shadow border border-blue-100">
                     <div class="text-blue-600 font-bold text-2xl">{{ $applications->count() }}</div>
                     <div class="text-gray-600 text-sm">إجمالي الطلبات</div>
@@ -29,18 +29,7 @@
                     </div>
                     <div class="text-gray-600 text-sm">قيد المراجعة</div>
                 </div>
-                <div class="bg-white p-5 rounded-xl shadow border border-green-100">
-                    <div class="text-green-600 font-bold text-2xl">
-                        {{ $applications->where('status', 'accepted')->count() }}
-                    </div>
-                    <div class="text-gray-600 text-sm">مقبولة</div>
-                </div>
-                <div class="bg-white p-5 rounded-xl shadow border border-red-100">
-                    <div class="text-red-600 font-bold text-2xl">
-                        {{ $applications->where('status', 'rejected')->count() }}
-                    </div>
-                    <div class="text-gray-600 text-sm">مرفوضة</div>
-                </div>
+                <!-- 🔥 تم حذف عمودي "مقبولة" و"مرفوضة" تماماً -->
             </div>
 
             <!-- جدول الطلبات -->
@@ -62,7 +51,7 @@
                                     الحالة
                                 </th>
                                 <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                    الإجراءات
+                                    السيرة الذاتية
                                 </th>
                             </tr>
                         </thead>
@@ -121,42 +110,18 @@
                                     @endif
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                    <div class="flex gap-2">
-                                        <!-- زر تحميل السيرة -->
-                                        @if($application->cv)
-                                        <a href="{{ asset('storage/' . $application->cv) }}" 
-                                           target="_blank"
-                                           class="inline-flex items-center text-blue-600 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 p-2 rounded-lg transition"
-                                           title="تحميل السيرة الذاتية">
-                                           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                                           </svg>
-                                           <span class="mr-1 text-xs">سيرة</span>
-                                        </a>
-                                        @endif
-
-                                        <!-- زر تغيير الحالة -->
-                                        <div class="relative group">
-                                            <button class="inline-flex items-center text-gray-600 hover:text-gray-900 bg-gray-50 hover:bg-gray-100 p-2 rounded-lg transition">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/>
-                                                </svg>
-                                                <span class="mr-1 text-xs">تغيير</span>
-                                            </button>
-                                            <div class="absolute left-0 mt-1 hidden group-hover:block bg-white shadow-lg rounded-lg border z-10">
-                                                <form method="POST" action="{{ route('employer.updateApplicationStatus', $application->id) }}" class="p-2">
-                                                    @csrf
-                                                    <input type="hidden" name="status" value="accepted">
-                                                    <button type="submit" class="block w-full text-right text-green-600 hover:text-green-800 px-3 py-1 text-sm">قبول</button>
-                                                </form>
-                                                <form method="POST" action="{{ route('employer.updateApplicationStatus', $application->id) }}" class="p-2 border-t">
-                                                    @csrf
-                                                    <input type="hidden" name="status" value="rejected">
-                                                    <button type="submit" class="block w-full text-right text-red-600 hover:text-red-800 px-3 py-1 text-sm">رفض</button>
-                                                </form>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    @if($application->cv)
+                                    <a href="{{ route('employer.downloadCV', ['filename' => basename($application->cv)]) }}" 
+                                       class="inline-flex items-center justify-center text-white bg-blue-600 hover:bg-blue-700 p-2 rounded-lg transition w-full"
+                                       title="تحميل السيرة الذاتية">
+                                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                        </svg>
+                                        <span class="text-sm">تحميل السيرة</span>
+                                    </a>
+                                    @else
+                                    <span class="text-gray-400 text-sm">لا يوجد سيرة</span>
+                                    @endif
                                 </td>
                             </tr>
                             @endforeach

@@ -105,6 +105,11 @@ Route::middleware(['auth', CheckRole::class . ':employer'])->group(function () {
 
         Route::post('/employer/applications/{id}/status', [EmployerController::class, 'updateApplicationStatus'])
         ->name('employer.updateApplicationStatus');
+        Route::middleware(['auth', CheckRole::class . ':employer'])->group(function () {
+
+    Route::get('/employer/download-cv/{filename}', [EmployerController::class, 'downloadCV'])
+        ->name('employer.downloadCV');
+});
 });
 
 /*
